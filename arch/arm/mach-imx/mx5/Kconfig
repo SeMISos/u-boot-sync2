@@ -18,6 +18,11 @@ choice
 	prompt "MX5 board select"
 	optional
 
+config TARGET_FORD_SYNC2_IPL
+	bool "Ford SYNC2 OEM IPL handoff"
+	select MX51
+	select DEVRES
+
 config TARGET_KP_IMX53
 	bool "Support K+P imx53 board"
 	select BOARD_LATE_INIT
@@ -71,6 +76,7 @@ config SYS_SOC
 	default "mx5"
 
 source "board/beckhoff/mx53cx9020/Kconfig"
+source "board/ford/sync2_ipl/Kconfig"
 source "board/nxp/mx51evk/Kconfig"
 source "board/nxp/mx53loco/Kconfig"
 source "board/ge/mx53ppd/Kconfig"

@@ -170,8 +170,11 @@ static int setup_disp_channel2(struct fb_info *fbi)
 	retval = ipu_init_channel_buffer(
 		mxc_fbi->ipu_ch, IPU_INPUT_BUFFER, bpp_to_pixfmt(fbi),
 		fbi->var.xres, fbi->var.yres, fbi->fix.line_length,
-		fbi->fix.smem_start + (fbi->fix.line_length * fbi->var.yres),
-		fbi->fix.smem_start, 0, 0);
+		IS_ENABLED(CONFIG_VIDEO_IPUV3_SINGLE_BUFFER) ?
+			fbi->fix.smem_start :
+			fbi->fix.smem_start + fbi->fix.line_length * fbi->var.yres,
+		IS_ENABLED(CONFIG_VIDEO_IPUV3_SINGLE_BUFFER) ?
+			0 : fbi->fix.smem_start, 0, 0);
 	if (retval)
 		printf("ipu_init_channel_buffer error %d\n", retval);
 
@@ -664,6 +667,7 @@ static const struct udevice_id ipuv3_video_ids[] = {
 	{ .compatible = "fsl,imx6q-ipu" },
 #endif
 #ifdef CONFIG_ARCH_MX5
+	{ .compatible = "fsl,imx51-ipu" },
 	{ .compatible = "fsl,imx53-ipu" },
 #endif
 	{}

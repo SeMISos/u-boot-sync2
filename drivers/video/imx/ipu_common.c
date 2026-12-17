@@ -840,6 +840,9 @@ int32_t ipu_init_channel_buffer(ipu_channel_t channel, ipu_buffer_t type,
 	/* Reset to buffer 0 */
 	__raw_writel(idma_mask(dma_chan), IPU_CHA_CUR_BUF(dma_chan));
 
+	if (IS_ENABLED(CONFIG_VIDEO_IPUV3_SINGLE_BUFFER) && !phyaddr_1)
+		__raw_writel(idma_mask(dma_chan), IPU_CHA_BUF0_RDY(dma_chan));
+
 	return 0;
 }
 

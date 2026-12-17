@@ -273,16 +273,25 @@ static int i2c_gpio_xfer(struct udevice *dev, struct i2c_msg *msg, int nmsgs)
 {
 	struct i2c_gpio_bus *bus = dev_get_priv(dev);
 	int ret;
+	bool read_address_sent = false;
 
 	for (; nmsgs > 0; nmsgs--, msg++) {
 		bool next_is_read = nmsgs > 1 && (msg[1].flags & I2C_M_RD);
 
 		if (msg->flags & I2C_M_RD) {
+			if (!read_address_sent) {
+				ret = i2c_send_slave_addr(bus, bus->udelay,
+							 (msg->addr << 1) | 1);
+				if (ret)
+					return -EREMOTEIO;
+			}
 			ret = i2c_gpio_read_data(bus, msg->addr, msg->buf,
 						 msg->len);
+			read_address_sent = false;
 		} else {
 			ret = i2c_gpio_write_data(bus, msg->addr, msg->buf,
 						  msg->len, next_is_read);
+			read_address_sent = next_is_read;
 		}
 
 		if (ret)

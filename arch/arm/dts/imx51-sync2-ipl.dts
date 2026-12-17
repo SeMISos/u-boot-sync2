@@ -1,0 +1,53 @@
+/dts-v1/;
+#include "imx51.dtsi"
+
+/ {
+	model = "Ford SYNC2 IPL handoff test";
+	compatible = "ford,sync2-ipl", "fsl,imx51";
+
+	aliases {
+		i2c3 = &display_i2c;
+	};
+
+	sync2-panel {
+		control-gpios = <&gpio1 4 0>, <&gpio1 7 0>, <&gpio2 30 0>;
+	};
+
+	display_i2c: i2c-display {
+		compatible = "i2c-gpio";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		gpios = <&gpio4 17 0>, <&gpio4 16 0>;
+		i2c-gpio,delay-us = <5>;
+	};
+
+	chosen {
+		stdout-path = "serial2:115200n8";
+	};
+
+	memory@90000000 {
+		device_type = "memory";
+		reg = <0x90000000 0x10000000>;
+	};
+
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		uboot-console@91000000 {
+			reg = <0x91000000 0x1000>;
+			no-map;
+		};
+	};
+};
+
+&uart3 {
+	status = "okay";
+	bootph-all;
+};
+
+&ipu {
+	status = "okay";
+	bootph-all;
+};

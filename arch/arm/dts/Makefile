@@ -678,6 +678,8 @@ dtb-$(CONFIG_MX28) += \
 dtb-$(CONFIG_MX51) += \
 	imx51-babbage.dtb
 
+dtb-$(CONFIG_TARGET_FORD_SYNC2_IPL) += imx51-sync2-ipl.dtb
+
 dtb-$(CONFIG_MX53) += imx53-cx9020.dtb \
 	imx53-qsb.dtb \
 	imx53-kp.dtb \

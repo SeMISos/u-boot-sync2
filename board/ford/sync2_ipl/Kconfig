@@ -1,0 +1,12 @@
+if TARGET_FORD_SYNC2_IPL
+
+config SYS_BOARD
+	default "sync2_ipl"
+
+config SYS_VENDOR
+	default "ford"
+
+config SYS_CONFIG_NAME
+	default "sync2_ipl"
+
+endif
